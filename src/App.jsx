@@ -8,6 +8,8 @@ import Dashboard from './pages/Dashboard';
 import PrivateRoute from './components/auth/PrivateRoute';
 import { useSelector } from 'react-redux';
 
+import NeuroFlowTimeAwareness from './pages/NeuroFlowTimeAwarenessPage'; // adjust path as needed
+
 const theme = createTheme({
   palette: {
     primary: {
@@ -48,12 +50,20 @@ function App() {
           }
         />
         <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />  {/* Signup route added here */}
+        <Route path="/signup" element={<Signup />} /> {/* Signup route added */}
         <Route
           path="/dashboard"
           element={
             <PrivateRoute>
               <Dashboard />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/neuroflow"
+          element={
+            <PrivateRoute>
+              <NeuroFlowTimeAwareness />
             </PrivateRoute>
           }
         />

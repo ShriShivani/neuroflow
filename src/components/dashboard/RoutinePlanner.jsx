@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Box, Paper, Typography, TextField, Button, List, ListItem, Checkbox, IconButton } from '@mui/material';
 import { Delete } from '@mui/icons-material';
-import { addRoutine, toggleRoutineCompletion, deleteRoutine } from '../../store/slices/routineSlice';
+import { addRoutine, toggleRoutineCompletion, deleteRoutine } from '../../store/slices/RoutineSlice';
 
 export default function RoutinePlanner() {
   const routines = useSelector((state) => state.routine.routines);

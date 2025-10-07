@@ -1,0 +1,47 @@
+{
+  "model_info": {
+    "training_date": "2025-10-05T20:01:13.343159",
+    "model_type": "RandomForestRegressor",
+    "training_samples": 8000,
+    "feature_count": 31,
+    "priority_r2_score": 0.885101901917148,
+    "completion_r2_score": 0.8750169338482486,
+    "priority_mae": 0.050625633672598445,
+    "completion_mae": 0.04948412806785119,
+    "purpose": "ADHD task prioritization and completion prediction",
+    "target_users": "Individuals with ADHD",
+    "integration": "NeuroFlow backend ML service"
+  },
+  "feature_importance": {
+    "priority_top_features": {
+      "duration_factor": 0.21096177838976055,
+      "duration_min": 0.1900877436816107,
+      "is_long_task": 0.0860834694781458,
+      "is_short_task": 0.0835158324254731,
+      "required_energy": 0.05327661333223268,
+      "hours_until_due": 0.05167868644126067,
+      "time_urgency": 0.04666068042769484,
+      "context_difficulty": 0.0457252591154796,
+      "urgency_importance_product": 0.04391057322646911,
+      "importance": 0.025449334962773976
+    },
+    "completion_top_features": {
+      "duration_factor": 0.20354365325978385,
+      "duration_min": 0.19328744485814822,
+      "is_short_task": 0.08198313618208194,
+      "is_long_task": 0.07525700637780564,
+      "focus": 0.05722364996436078,
+      "required_energy": 0.054944957028830295,
+      "medication_focus_boost": 0.05092146576234766,
+      "energy_match": 0.0453533494327004,
+      "context_difficulty": 0.039666600189726245,
+      "mood": 0.03845489530671148
+    }
+  },
+  "usage_instructions": {
+    "input_format": "Dictionary with keys matching feature_columns",
+    "output_format": "priority_score (0-1), completion_likelihood (0-1)",
+    "preprocessing": "Categorical variables must be label encoded",
+    "example_usage": "model.predict([[mood, energy, focus, ...]])"
+  }
+}
